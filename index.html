@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitchen Pata — عندك إيه في البيت النهاردة؟</title>
+<meta name="description" content="علّم على المكونات اللي عندك في البيت، والصفحة تقولك تقدر تعمل إيه من أكلات البيت المصري. تشتغل من غير نت بعد أول فتح.">
+<meta name="theme-color" content="#1E4636">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kitchen Pata">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== icon sprite ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pan" viewBox="3 3 42 42">
+    <circle cx="23" cy="26" r="16" fill="#A8422E"/><circle cx="23" cy="26" r="12" fill="#D9633F"/>
+    <circle cx="23" cy="26" r="6" fill="#F5C24B"/><circle cx="30" cy="21" r="3.4" fill="#FBF3E6" opacity=".95"/>
+    <rect x="37" y="23" width="11" height="5" rx="2.5" fill="#6B5A48"/>
+  </symbol>
+  <symbol id="i-pot" viewBox="3 3 42 42">
+    <path d="M6 26h36c0 9-8 16-18 16S6 35 6 26z" fill="#8A5A3B"/><ellipse cx="24" cy="26" rx="18" ry="4" fill="#B07048"/>
+    <path d="M14 18c2-6 8-9 12-6 3 2 4 6 2 8-4-1-6 1-8 4-3-1-6-2-6-6z" fill="#E3B27A"/>
+    <path d="M17 7c2-2 4 2 6-1" stroke="#FBF3E6" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-bowl" viewBox="3 3 42 42">
+    <path d="M6 24h36c0 8-8 14-18 14S6 32 6 24z" fill="#F1E4CB"/><ellipse cx="24" cy="24" rx="18" ry="4.5" fill="#FBF6EA"/>
+    <ellipse cx="24" cy="23" rx="13" ry="3.4" fill="#EBD5A8"/><circle cx="20" cy="22" r="1.7" fill="#B07A3E"/>
+    <circle cx="27" cy="23" r="1.5" fill="#B07A3E"/><circle cx="24" cy="21" r="1.3" fill="#B07A3E"/>
+  </symbol>
+  <symbol id="i-egg" viewBox="3 3 42 42">
+    <path d="M24 8c7 0 9 5 13 7s4 8 0 11-4 8-9 8-7 4-12 2-8-6-7-11 1-9 5-12 5-5 10-5z" fill="#FDF8EE"/>
+    <circle cx="24" cy="25" r="8.5" fill="#F3B23F"/><circle cx="21" cy="22" r="2.8" fill="#FFD87A" opacity=".85"/>
+  </symbol>
+  <symbol id="i-wedges" viewBox="3 3 42 42">
+    <path d="M14 34c-4-1-6-5-5-9l6-14c1-2 4-3 6-2s3 4 2 6l-5 12c-1 4-1 7-4 7z" fill="#E0B26B"/>
+    <path d="M26 36c-4 0-6-3-5-7l4-13c1-3 4-4 6-3s3 3 2 6l-3 11c-1 4-1 6-4 6z" fill="#CFA059"/>
+    <path d="M37 34c-4 1-7-1-7-5l1-11c0-3 3-5 5-4s3 3 3 6l-1 9c0 3 1 4-1 5z" fill="#E8C287"/>
+  </symbol>
+  <symbol id="i-pasta" viewBox="3 3 42 42">
+    <path d="M8 26h32c0 8-7 14-16 14S8 34 8 26z" fill="#FBF6EA" stroke="#DCCFB4" stroke-width="1.6"/>
+    <ellipse cx="24" cy="26" rx="16" ry="3.6" fill="#E8C05A"/>
+    <path d="M14 24c2-6 5-9 4-14M20 24c2-7 5-9 5-15M27 24c1-7 4-9 3-14M33 24c0-6 2-8 1-12" stroke="#E3B94F" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M13 22c3 1 5-1 8 0s6-1 8 0 5-1 6 0" stroke="#D9633F" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <circle cx="20" cy="20" r="2" fill="#5B8A4A"/><circle cx="30" cy="21" r="1.6" fill="#5B8A4A"/>
+  </symbol>
+  <symbol id="i-bread" viewBox="3 3 42 42">
+    <path d="M10 30c-3-6 1-14 8-15 4-1 6-3 10-2 7 2 11 8 9 14-1 4-4 6-9 7l-13 2c-3 1-4-3-5-6z" fill="#E2B271"/>
+    <path d="M17 18c2 2 2 5 1 8M25 16c2 2 2 5 1 8M33 18c1 2 1 4 0 6" stroke="#C08A46" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-fish" viewBox="3 3 42 42">
+    <ellipse cx="22" cy="24" rx="14" ry="9" fill="#7FA9B8"/><path d="M36 24l9-7v14z" fill="#6B96A6"/>
+    <circle cx="15" cy="21" r="1.9" fill="#1B2A24"/><path d="M18 30c3 1 6 1 9 0" stroke="#6B96A6" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-chicken" viewBox="3 3 42 42">
+    <ellipse cx="28" cy="19" rx="11" ry="8" fill="#D08A4E" transform="rotate(-28 28 19)"/>
+    <path d="M19 30l-7 7" stroke="#F1E4CB" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="11" cy="38" r="3.4" fill="#F1E4CB"/>
+  </symbol>
+  <symbol id="i-salad" viewBox="3 3 42 42">
+    <circle cx="19" cy="27" r="9.5" fill="#5B8A4A"/><circle cx="31" cy="24" r="6.5" fill="#C0563A"/>
+    <path d="M23 13c4-4 9-2 10 2-4 2-8 1-10-2z" fill="#7FA85F"/>
+  </symbol>
+  <symbol id="i-sweet" viewBox="3 3 42 42">
+    <path d="M12 18h24l-3 20H15z" fill="#F1E4CB"/><ellipse cx="24" cy="18" rx="12" ry="4" fill="#EBD5A8"/>
+    <circle cx="24" cy="15" r="3.2" fill="#C0563A"/>
+  </symbol>
+  <symbol id="i-logo" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="#1E4636"/>
+    <path d="M46 44c-6-7 5-11 0-19" stroke="#F7F2E8" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M60 41c-6-8 6-12 0-21" stroke="#F7F2E8" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75"/>
+    <path d="M74 44c-6-7 5-11 0-19" stroke="#F7F2E8" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M28 60h64c0 17-14 30-32 30S28 77 28 60Z" fill="#F7F2E8"/>
+    <rect x="22" y="52" width="76" height="10" rx="5" fill="#E3A63F"/>
+    <circle cx="92" cy="90" r="21" fill="#C0563A" stroke="#1E4636" stroke-width="6"/>
+    <path d="M83.5 90l6.5 6.5 12-13.5" stroke="#FFF6EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Kitchen Pata">
+    <svg class="brand-mark" aria-hidden="true"><use href="#i-logo"/></svg>
+    <span class="brand-name">Kitchen <b>Pata</b></span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-route="home" class="on">الرئيسية</a>
+    <a href="#/all" data-route="all">كل الأكلات</a>
+    <a href="#/about" data-route="about">عن الصفحة</a>
+  </nav>
+  <span class="pill-count" id="libCount">مكتبة أكلات بيتي</span>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section id="view-home">
+    <div class="hero">
+      <div class="eyebrow">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+        تشتغل من غير نت — بعد أول فتح
+      </div>
+      <h1 class="hero-t">عندك إيه في البيت النهاردة؟</h1>
+      <p class="hero-sub">علّم على المكونات اللي موجودة عندك، والصفحة تقولك تقدر تعمل إيه… من غير ما تنزل السوق.</p>
+      <div class="searchrow">
+        <label class="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA398" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+          <input id="ingSearch" type="search" placeholder="دوّر على مكوّن… مثلاً: طماطم" autocomplete="off" aria-label="دوّر على مكوّن">
+        </label>
+      </div>
+      <div class="tabs" id="tabs" role="tablist">
+        <button class="tab on" data-cat="all" role="tab" aria-selected="true">كل المكونات</button>
+        <button class="tab" data-cat="veg" role="tab" aria-selected="false">خضار وفاكهة</button>
+        <button class="tab" data-cat="protein" role="tab" aria-selected="false">بروتين</button>
+        <button class="tab" data-cat="starch" role="tab" aria-selected="false">نشويات وبقالة</button>
+        <button class="tab" data-cat="spice" role="tab" aria-selected="false">توابل ومنكهات</button>
+      </div>
+    </div>
+
+    <div class="groups" id="groups"></div>
+    <p class="empty-hint" id="noChips" hidden>مفيش مكوّن بالاسم ده. جرّب كلمة تانية.</p>
+
+    <div class="actionbar" id="actionbar">
+      <div class="cnt">اخترت <b id="selCount">٠</b> مكونات</div>
+      <button class="linkbtn" id="clearSel" type="button">امسح الكل</button>
+      <button class="go" id="suggestBtn" type="button">
+        اقترح لي أكل
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= RESULTS ================= -->
+  <section id="view-results" hidden>
+    <div class="reshead">
+      <div class="row1">
+        <div>
+          <h1 class="res-t" id="resTitle">تقدر تعمل <em>٠</em> أكلة</h1>
+          <p class="res-sub" id="resSub">مرتبة بالأكل اللي ناقصه أقل حاجة من مطبخك</p>
+        </div>
+        <a class="editpill" href="#/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/></svg>
+          عدّل المكونات
+        </a>
+      </div>
+      <div class="selected-line" id="selectedLine"></div>
+      <div class="sorts" id="sorts">
+        <button class="sort on" data-sort="match" type="button">الأقل ناقص</button>
+        <button class="sort" data-sort="time" type="button">أسرع الأول</button>
+        <button class="sort" data-sort="easy" type="button">أسهل الأول</button>
+        <button class="sort" data-sort="all" type="button">كل الأكلات</button>
+      </div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="morehint">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9AA398" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span id="libHint">كل الأكلات دي من مكتبة أكلات بيتي جاهزة جوّا الصفحة — مفيش أي اقتراحات من النت.</span>
+    </div>
+  </section>
+
+  <!-- ================= ALL ================= -->
+  <section id="view-all" hidden>
+    <div class="reshead">
+      <h1 class="res-t">كل الأكلات</h1>
+      <p class="res-sub" id="allSub">المكتبة كلها، من غير ما تختار مكونات.</p>
+      <div class="sorts" id="sortsAll">
+        <button class="sort on" data-sort="az" type="button">أبجدي</button>
+        <button class="sort" data-sort="time" type="button">أسرع الأول</button>
+        <button class="sort" data-sort="easy" type="button">أسهل الأول</button>
+      </div>
+    </div>
+    <div class="cards" id="cardsAll"></div>
+  </section>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="view-about" hidden>
+    <div class="about">
+      <h1 class="res-t">عن الصفحة</h1>
+      <p>«Kitchen Pata» صفحة بسيطة: بتعلّم على اللي عندك في البيت، وهي بتوريك أكلات بيتي مصري تقدر تعملها من اللي عندك.</p>
+      <p>كل الأكلات جوّا الصفحة — مكتبة ثابتة، مفيش أي ذكاء اصطناعي ولا طلبات نت وقت الاستخدام. أول مرة تفتحها بيتم تخزين كل حاجة على جهازك، وبعدها تفتحها من غير نت في أي وقت.</p>
+      <div class="facts">
+        <div><b id="aboutRecipes">٠</b><span>أكلة بيتي</span></div>
+        <div><b id="aboutIngredients">٠</b><span>مكوّن</span></div>
+        <div><b>١٠٠٪</b><span>تشتغل أوفلاين</span></div>
+      </div>
+      <p class="muted">عشان تضيفها على الشاشة الرئيسية: من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span><b>Kitchen Pata</b> · <span id="footCount">مكتبة أكلات بيتي</span> · تشتغل أوفلاين</span>
+  <span class="credit">فكرة وتنفيذ: عبدالرحمن وليد</span>
+</footer>
+
+<!-- ================= RECIPE SHEET ================= -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <button class="sheet-close" type="button" data-close aria-label="قفل">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="sheet-tile" id="sheetTile"><svg><use href="#i-pot"/></svg></div>
+    <h2 id="sheetTitle">—</h2>
+    <div class="meta" id="sheetMeta"></div>
+    <div class="sheet-ing" id="sheetIng"></div>
+    <ol class="sheet-steps" id="sheetSteps"></ol>
+  </div>
+</div>
+
+<!-- ================= TOAST ================= -->
+<div class="toast" id="toast" hidden>
+  <span class="ok"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#EDF3EE" stroke-width="3.4"><path d="M20 6L9 17l-5-5"/></svg></span>
+  <span id="toastText">بقت جاهزة على جهازك<small>تفتحها من غير نت في أي وقت</small></span>
+</div>
+
+<script src="recipes.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
