@@ -1,0 +1,17 @@
+{
+  "name": "Kitchen Pata — عندك إيه في البيت النهاردة؟",
+  "short_name": "Kitchen Pata",
+  "description": "علّم على المكونات اللي عندك في البيت، والصفحة تقولك تقدر تعمل إيه من أكلات البيت المصري. تشتغل من غير نت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F2E8",
+  "theme_color": "#1E4636",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
