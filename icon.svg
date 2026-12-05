@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kitchen Pata">
+  <rect width="512" height="512" fill="#1E4636"/>
+  <circle cx="256" cy="258" r="186" fill="#F7F2E8"/>
+  <g>
+    <path d="M188 176c0-22 16-30 16-48 0-10-4-16-10-22" stroke="#C0563A" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M256 168c0-22 16-30 16-48 0-10-4-16-10-22" stroke="#C0563A" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <path d="M324 176c0-22 16-30 16-48 0-10-4-16-10-22" stroke="#C0563A" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <circle cx="250" cy="286" r="112" fill="#A8422E"/>
+    <circle cx="250" cy="286" r="86" fill="#D9633F"/>
+    <circle cx="250" cy="286" r="46" fill="#E3A63F"/>
+    <circle cx="292" cy="250" r="22" fill="#FFFDF8"/>
+    <rect x="352" y="266" width="96" height="40" rx="20" fill="#6B5A48"/>
+  </g>
+</svg>
