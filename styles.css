@@ -266,8 +266,7 @@ main{max-width:1440px;margin:0 auto}
   .searchrow{margin-top:18px}
   .search{height:52px;border-radius:14px;padding:0 16px}
   .search input{font-size:15px}
-  .tabs{margin:16px 0 4px;gap:7px;flex-wrap:nowrap;overflow:auto;padding-bottom:6px;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs{margin:16px 0 4px;gap:7px;flex-wrap:wrap;padding-bottom:2px}
   .tab{font-size:13px;padding:9px 14px;white-space:nowrap}
   .groups{grid-template-columns:1fr;gap:14px;padding:14px 0 18px}
   .group{padding:18px 16px 16px;border-radius:18px}
@@ -294,8 +293,7 @@ main{max-width:1440px;margin:0 auto}
   .editpill{font-size:12.5px;padding:8px 13px;margin-inline-start:0}
   .selected-line{margin-top:14px;gap:6px}
   .minichip{font-size:12px;padding:5px 10px}
-  .sorts{margin:16px 0 16px;gap:7px;flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
-  .sorts::-webkit-scrollbar{display:none}
+  .sorts{margin:16px 0 16px;gap:7px;flex-wrap:wrap}
   .sort{font-size:12.5px;padding:8px 13px;white-space:nowrap}
   .cards{grid-template-columns:1fr;gap:14px}
   .featured{grid-column:span 1;grid-template-columns:1fr;gap:16px}
@@ -320,6 +318,13 @@ main{max-width:1440px;margin:0 auto}
   .sheet-steps li:before{width:26px;height:26px;font-size:12px}
   .sheet-tile{height:92px}
   .sheet-tile svg{width:60px;height:60px}
+}
+@media (max-width:480px){
+  .topbar{height:auto;flex-wrap:wrap;padding:8px 18px 0;gap:0}
+  .brand{padding:2px 0 6px}
+  .nav{flex:1 0 100%;gap:22px;font-size:13.5px;padding:0 0 8px;overflow:visible}
+  .nav a{padding:8px 0}
+  .nav a.on:after{bottom:2px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
