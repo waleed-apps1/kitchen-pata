@@ -5,6 +5,23 @@
   var AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return AR[+d]; }); }
 
+  /* تنسيق البحث: يتجاهل الهمزات والتشكيل والتاء المربوطة */
+  function norm(s) {
+    return String(s)
+      .replace(/[\u064B-\u0652\u0640\u0670]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .trim();
+  }
+
+  function countWord(n) {
+    if (n === 1) return 'مكوّن';
+    if (n === 2) return 'مكوّنين';
+    if (n >= 3 && n <= 10) return 'مكونات';
+    return 'مكوّن';
+  }
+
   var STORE_KEY = 'kp.selection.v1';
   var TOAST_KEY = 'kp.offline.toast.v1';
 
@@ -56,8 +73,9 @@
     CATALOG.forEach(function (cat) {
       if (activeCat !== 'all' && activeCat !== cat.key) return;
 
+      var q = norm(searchTerm);
       var items = cat.items.filter(function (name) {
-        return !searchTerm || name.indexOf(searchTerm) !== -1;
+        return !q || norm(name).indexOf(q) !== -1;
       });
       if (!items.length) return;
       shown += items.length;
@@ -93,16 +111,24 @@
     $('noChips').hidden = shown > 0;
   }
 
-  function toggleIngredient(name) {
+  function toggleIngredient(name, btn) {
     var i = selected.indexOf(name);
     if (i === -1) selected.push(name); else selected.splice(i, 1);
     saveSelection();
-    renderGroups();
+    if (btn) {
+      /* نغيّر الشيب اللي اتضغط بس، من غير ما نعيد رسم الشبكة كلها */
+      var on = selected.indexOf(name) !== -1;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    } else {
+      renderGroups();
+    }
     updateSelectionBar();
   }
 
   function updateSelectionBar() {
     $('selCount').textContent = ar(selected.length);
+    $('selWord').textContent = countWord(selected.length);
     $('suggestBtn').disabled = selected.length === 0;
   }
 
@@ -176,38 +202,50 @@
   }
 
   function renderResults() {
+    var host = $('cards');
+    $('selectedLine').innerHTML = '<span class="sl">مكوناتك:</span>' +
+      selected.map(function (n) { return '<span class="minichip">' + n + '</span>'; }).join('');
+
+    if (!selected.length) {
+      lastResults = [];
+      $('resTitle').textContent = 'لسه مختارتش مكونات';
+      $('resSub').textContent = 'ارجع للرئيسية وعلّم على اللي عندك في البيت، وبعدين دوس «اقترح لي أكل».';
+      host.innerHTML = '<p class="empty-state">علّم على مكوناتك الأول عشان نقولك تعمل إيه.</p>';
+      return;
+    }
+
     var scored = RECIPES.map(score);
     var withAny = scored.filter(function (s) { return s.have > 0; });
     var near = withAny.filter(function (s) { return s.missing <= 2 && s.pct >= 50; });
     if (near.length < 4) near = sortScores(withAny, 'match').slice(0, 8);
-    var list = sortMode === 'all' ? sortScores(scored, 'time') : sortScores(near, sortMode);
+    var showAll = sortMode === 'all';
+    var list = showAll ? sortScores(scored, 'time') : sortScores(near, sortMode);
 
     var full = scored.filter(function (s) { return s.missing === 0; }).length;
-    var title = full > 0
-      ? 'تقدر تعمل <em>' + ar(full) + '</em> أكلة'
-      : 'أقرب <em>' + ar(list.length) + '</em> أكلة للي عندك';
-    $('resTitle').innerHTML = title;
-    $('resSub').textContent = full > 0
-      ? 'دول اللي كل مكوناتهم عندك — وتحتها أقرب أكلات ناقصها حاجة بسيطة'
-      : 'مرتبة بالأكل اللي ناقصه أقل حاجة من مطبخك';
-
-    var line = '<span class="sl">مكوناتك:</span>';
-    selected.forEach(function (n) { line += '<span class="minichip">' + n + '</span>'; });
-    $('selectedLine').innerHTML = line;
+    if (showAll) {
+      $('resTitle').innerHTML = 'المكتبة كلها <em>' + ar(RECIPES.length) + '</em> أكلة';
+      $('resSub').textContent = 'دوس على أي أكلة تشوف مكوناتها وطريقتها، والشريط بيوريك إيه اللي عندك منها.';
+    } else {
+      $('resTitle').innerHTML = full > 0
+        ? 'تقدر تعمل <em>' + ar(full) + '</em> أكلة'
+        : 'أقرب <em>' + ar(list.length) + '</em> أكلة للي عندك';
+      $('resSub').textContent = full > 0
+        ? 'دول اللي كل مكوناتهم عندك — وتحتها أقرب أكلات ناقصها حاجة بسيطة'
+        : 'مرتبة بالأكل اللي ناقصه أقل حاجة من مطبخك';
+    }
 
     lastResults = list;
-    var host = $('cards');
     if (!list.length) {
-      host.innerHTML = '<p class="empty-state">علّم على مكوناتك الأول عشان نقولك تعمل إيه.</p>';
+      host.innerHTML = '<p class="empty-state">مفيش أكلة قريبة من اللي اخترته. جرّب تعلّم على مكوّن أساسي زي الرز أو البيض أو المكرونة.</p>';
       return;
     }
     var html = '';
     var start = 0;
-    if (sortMode === 'match' && list[0] && list[0].missing <= 1) {
+    if (!showAll && sortMode === 'match' && list[0] && list[0].missing <= 1) {
       html += cardHTML(list[0], 0, true);
       start = 1;
     }
-    var shown = Math.min(list.length, 24);
+    var shown = showAll ? list.length : Math.min(list.length, 24);
     for (var i = start; i < shown; i++) html += cardHTML(list[i], i, false);
     host.innerHTML = html;
     if (list.length > shown) {
@@ -281,6 +319,7 @@
   }
 
   function route() {
+    if (!$('sheet').hidden) closeSheet();
     var h = location.hash || '#/';
     if (h.indexOf('#/results') === 0) { renderResults(); setView('results'); }
     else if (h.indexOf('#/all') === 0) { renderAll(); setView('all'); }
@@ -291,7 +330,7 @@
   /* ---------- events ---------- */
   document.addEventListener('click', function (e) {
     var chip = e.target.closest('.chip');
-    if (chip) { toggleIngredient(chip.dataset.name); return; }
+    if (chip) { toggleIngredient(chip.dataset.name, chip); return; }
 
     var card = e.target.closest('.card');
     if (card && card.dataset.idx !== undefined) {
