@@ -18,7 +18,7 @@
   function countWord(n) {
     if (n === 1) return 'مكوّن';
     if (n === 2) return 'مكوّنين';
-    if (n >= 3 && n <= 10) return 'مكونات';
+    if (n === 0 || (n >= 3 && n <= 10)) return 'مكونات';
     return 'مكوّن';
   }
 
