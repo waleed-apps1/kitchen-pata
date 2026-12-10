@@ -128,7 +128,8 @@
 
   function updateSelectionBar() {
     $('selCount').textContent = ar(selected.length);
-    $('selWord').textContent = countWord(selected.length);
+    var w = $('selWord');
+    if (w) w.textContent = countWord(selected.length);
     $('suggestBtn').disabled = selected.length === 0;
   }
 
