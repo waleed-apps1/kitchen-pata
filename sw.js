@@ -1,5 +1,5 @@
 /* Kitchen Pata — service worker: كل حاجة بتتخزن أول مرة وتشتغل أوفلاين */
-var CACHE = 'kitchen-pata-v2';
+var CACHE = 'kitchen-pata-v3';
 
 var ASSETS = [
   './',
